@@ -1,8 +1,14 @@
-import numpy as np 
+import numpy as np
 from sklearn.linear_model import LinearRegression
-X = np.array([1,2,3,4,5]).reshape(-1,1)
-y = np.array([3,4,5,7,9,11])
-model = LinearRegression()
-model.fit(X,y)
-prediction = model.predict([[6]])
-print("prdicted salary for 6 years experiance:" ,prediction[0])
+X = np.array([1, 2, 3, 4, 5]).reshape(-1, 1)
+y = np.array([6, 12, 18, 24, 30])
+def train_model():
+    model = LinearRegression()
+    model.fit(X, y)
+    return model
+def predict(x):
+    model = train_model()
+    pred = model.predict(np.array([[x]]))
+    return pred[0]
+if __name__ == "__main__":
+    print("Prediction for 5:", predict(5))
